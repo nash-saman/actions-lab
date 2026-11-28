@@ -1,9 +1,16 @@
 name: Hello
 on:
   push:
+  pull_request: 
   workflow_dispatch:
 jobs:
   say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello from Github Actions"
+      - run: date
+  after-hello:
+    needs: say-hello
     runs-on: ubuntu-latest
     steps:
       - run: echo "Hello from GitHub Actions"
