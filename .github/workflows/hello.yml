@@ -15,3 +15,7 @@ jobs:
     steps:
       - run: echo "Hello from GitHub Actions"
       - run: date
+      - run: echo "Env is $ENV_NAME and secret is $SECRET_VALUE"
+        env:
+          SECRET_VALUE: ${{ secrets.MY_SECRET }}
+          ENV_NAME: ${{ vars.ENV_NAME }}
