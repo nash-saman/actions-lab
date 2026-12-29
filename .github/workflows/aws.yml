@@ -1,0 +1,15 @@
+name: AWS OIDC
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  whoami:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::271434548081:role/actions-lab-oidc-role
+          aws-region: us-east-2
+      - run: aws sts get-caller-identity
