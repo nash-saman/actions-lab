@@ -1,0 +1,16 @@
+name: Deploy to Kubernetes
+on:
+  pull_request:
+    paths: [".github/workflows/k8s.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: helm/kind-action@v1
+      - run: helm create demo
+      - run: helm install demo ./demo
+      - run: kubectl rollout status deployment/demo --timeout=120s
+      - run: kubectl get pods
