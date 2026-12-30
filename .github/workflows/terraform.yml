@@ -9,37 +9,9 @@ permissions:
   id-token: write
   contents: read
 jobs:
-  plan:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: terraform
-    steps:
-      - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v5
-        with:
-          role-to-assume: arn:aws:iam::271434548081:role/actions-lab-oidc-role
-          aws-region: us-east-2
-      - uses: hashicorp/setup-terraform@v3
-      - run: terraform init -input=false
-      - run: terraform fmt -check
-      - run: terraform validate
-      - run: terraform plan -input=false
-
-  apply:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    environment: prod
-    defaults:
-      run:
-        working-directory: terraform
-    steps:
-      - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v5
-        with:
-          role-to-assume: arn:aws:iam::271434548081:role/actions-lab-oidc-role
-          aws-region: us-east-2
-      - uses: hashicorp/setup-terraform@v3
-      - run: terraform init -input=false
-      - run: terraform apply -auto-approve -input=false
+  terraform:
+    uses: nash-saman/shared-workflows/.github/workflows/terraform.yml@main
+    with:
+      working-directory: terraform
+      environment: prod
+      role-arn: arn:aws:iam::271434548081:role/actions-lab-oidc-role
